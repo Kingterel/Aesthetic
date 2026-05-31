@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-blush: #E8B4B8;
+  --color-brand-nude: #F5D6D8;
+  --color-brand-gold: #D4A373;
+  --color-brand-beige: #FAF6F2;
+  --color-brand-dark: #C4848A;
+  --color-brand-text: #4A4A4A;
+  --color-brand-bg: #FFFFFF;
+
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --shadow-glass: 0 8px 32px 0 rgba(232, 180, 184, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-brand-beige dark:bg-[#120d10] text-brand-text dark:text-white/80 font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/80 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 shadow-glass rounded-2xl;
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-dark to-brand-gold;
+  }
+}
+
+/* Smooth dark mode transition */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 250ms;
+  transition-timing-function: ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #F5D6D8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8B4B8;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a2530;
+}
