@@ -5,6 +5,6 @@ const { protect, authorize } = require('../middlewares/authMiddleware');
 
 router.route('/')
     .get(getAllTreatments)
-    .post(protect, authorize('Admin'), createTreatment);
+    .post(protect, createTreatment);
 
 module.exports = router;
