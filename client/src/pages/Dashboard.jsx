@@ -1,7 +1,8 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { Heart, Clock, MoreHorizontal, ArrowRight, PackageOpen, AlertCircle } from 'lucide-react';
+import { Heart, Clock, MoreHorizontal, ArrowRight, PackageOpen, AlertCircle, Plus, Calendar, UserPlus, Package } from 'lucide-react';
 
 const salesData = [
   { name: 'Jan', revenue: 4000, product: 2400 },
@@ -22,6 +23,7 @@ const StatCard = ({ title, value, highlight, isAlert }) => (
 );
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex flex-col gap-6 pb-12">
       {/* Top Stats Row */}
@@ -134,11 +136,9 @@ const Dashboard = () => {
           <div className="glass-panel p-6">
             <h3 className="font-medium text-brand-dark mb-4 text-sm">Quick Actions</h3>
             <div className="space-y-3">
-              {['New Appointment', 'Add New Client', 'Record Treatment'].map((action) => (
-                <button key={action} className="w-full py-3 rounded-xl bg-brand-dark text-white text-sm font-medium hover:bg-brand-dark/90 transition-all shadow-sm">
-                  {action}
-                </button>
-              ))}
+              <button onClick={() => navigate('/appointments')} className="w-full py-3 rounded-xl bg-brand-dark text-white text-sm font-medium hover:bg-brand-dark/90 transition-all shadow-sm">New Appointment</button>
+              <button onClick={() => navigate('/clients')} className="w-full py-3 rounded-xl bg-brand-dark text-white text-sm font-medium hover:bg-brand-dark/90 transition-all shadow-sm">Add New Client</button>
+              <button onClick={() => navigate('/record-treatment')} className="w-full py-3 rounded-xl bg-brand-dark text-white text-sm font-medium hover:bg-brand-dark/90 transition-all shadow-sm">Record Treatment</button>
             </div>
           </div>
 

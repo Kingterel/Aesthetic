@@ -12,6 +12,7 @@ import BeforeAfter from './pages/BeforeAfter';
 import Inventory from './pages/Inventory';
 import CRM from './pages/CRM';
 import Shop from './pages/Shop';
+import RecordTreatment from './pages/RecordTreatment';
 import Financial from './pages/Financial';
 import Staff from './pages/Staff';
 import Reports from './pages/Reports';
@@ -57,6 +58,7 @@ function App() {
                 <Route path="inventory" element={<Inventory />} />
                 <Route path="crm" element={<CRM />} />
                 <Route path="shop" element={<Shop />} />
+                  <Route path="record-treatment" element={<RecordTreatment />} />
                 <Route path="financial" element={<Financial />} />
                 <Route path="staff" element={<Staff />} />
                 <Route path="reports" element={<Reports />} />
